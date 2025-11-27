@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Canvas - Collaborative Drawing</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Neural Canvas</h1>
+            <p>Professional collaborative drawing - Draw together in real-time!</p>
+            <div class="room-info">
+                🌍 <strong>Global Collaborative Canvas</strong> | 
+                👥 <strong id="onlineUsers">1</strong> users online
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="canvas-container">
+                <canvas id="drawingCanvas"></canvas>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <h3>🛠️ Tools</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn active" data-tool="brush">🖌️ Brush</button>
+                        <button class="tool-btn" data-tool="eraser">🧽 Eraser</button>
+                        <button class="tool-btn" data-tool="text">📝 Text</button>
+                        <button class="tool-btn" data-tool="select">↔️ Move</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>🎨 Colors</h3>
+                    <div class="color-palette">
+                        <div class="color-option active" style="background-color: #ff6b6b;"></div>
+                        <div class="color-option" style="background-color: #feca57;"></div>
+                        <div class="color-option" style="background-color: #48dbfb;"></div>
+                        <div class="color-option" style="background-color: #ff9ff3;"></div>
+                        <div class="color-option" style="background-color: #54a0ff;"></div>
+                        <div class="color-option" style="background-color: #5f27cd;"></div>
+                        <div class="color-option" style="background-color: #000000;"></div>
+                        <div class="color-option" style="background-color: #ffffff; border: 2px solid #ccc;"></div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>🖌️ Brush Size</h3>
+                    <div class="brush-controls">
+                        <div class="brush-size">
+                            <div class="brush-preview"></div>
+                            <input type="range" id="brushSize" min="1" max="50" value="10">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>📝 Text Font</h3>
+                    <select class="font-selector" id="fontSelect">
+                        <!-- Fonts will be populated by JavaScript -->
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <h3>⚡ Actions</h3>
+                    <div class="buttons">
+                        <button class="btn btn-success" id="saveArt">💾 Save Art</button>
+                        <button class="btn btn-danger" id="clearBtn">🗑️ Clear Canvas</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <h3>💬 Global Chat</h3>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatMessage" placeholder="Type a message...">
+                <button class="btn btn-primary" id="sendChat">Send</button>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <h3>📊 Live Stats</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-value" id="onlineUsers">1</span>
+                    <span class="stat-label">Users Online</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="totalStrokes">0</span>
+                    <span class="stat-label">Total Strokes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="activeTime">0</span>
+                    <span class="stat-label">Active Minutes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">∞</span>
+                    <span class="stat-label">Creativity Level</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+com\example\neuralcanvas\controller\WebSocketController.class
+com\example\neuralcanvas\model\DrawingAction.class
+com\example\neuralcanvas\model\TextAction.class
+com\example\neuralcanvas\controller\CanvasController.class
+com\example\neuralcanvas\NeuralCanvasApplication.class
+com\example\neuralcanvas\model\ChatMessage.class
+com\example\neuralcanvas\config\WebSocketConfig.class
